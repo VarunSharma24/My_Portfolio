@@ -1,20 +1,8 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
 import test from "node:test";
-import ts from "typescript";
-import { fileURLToPath } from "node:url";
+import { sortByDate } from "../lib/portfolio-sorting.js";
 
-const testDirectory = path.dirname(fileURLToPath(import.meta.url));
-const helperPath = path.resolve(testDirectory, "../lib/portfolio-sorting.ts");
-const compiled = ts.transpileModule(fs.readFileSync(helperPath, "utf8"), {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
-});
-const helperUrl = `data:text/javascript;base64,${Buffer.from(compiled.outputText).toString("base64")}`;
-const { sortByDate } = await import(helperUrl);
-
-const sortAchievements = (items) =>
-  sortByDate(items, (item) => item.achievement_date);
+const sortAchievements = (items) => sortByDate(items, (item) => item.achievement_date);
 
 test("achievements sort newest first by achievement_date, not created_at", () => {
   const items = [
@@ -32,7 +20,10 @@ test("achievements sort newest first by achievement_date, not created_at", () =>
     },
   ];
 
-  assert.deepEqual(sortAchievements(items).map((item) => item.id), ["new", "old"]);
+  assert.deepEqual(
+    sortAchievements(items).map((item) => item.id),
+    ["new", "old"],
+  );
 });
 
 test("changing an achievement date moves it to its new chronological position", () => {
@@ -43,7 +34,10 @@ test("changing an achievement date moves it to its new chronological position", 
 
   items[1].achievement_date = "2026-01-01";
 
-  assert.deepEqual(sortAchievements(items).map((item) => item.id), ["second", "first"]);
+  assert.deepEqual(
+    sortAchievements(items).map((item) => item.id),
+    ["second", "first"],
+  );
 });
 
 test("achievements with equal dates use title and then ID as stable keys", () => {
@@ -53,7 +47,10 @@ test("achievements with equal dates use title and then ID as stable keys", () =>
     { id: "a", title: "Alpha", achievement_date: "2025-01-01", created_at: "2025-01-01" },
   ];
 
-  assert.deepEqual(sortAchievements(items).map((item) => item.id), ["a", "z", "b"]);
+  assert.deepEqual(
+    sortAchievements(items).map((item) => item.id),
+    ["a", "z", "b"],
+  );
 });
 
 test("invalid achievement dates follow every valid date", () => {
@@ -62,7 +59,10 @@ test("invalid achievement dates follow every valid date", () => {
     { id: "valid", title: "Valid", achievement_date: "2025-01-01", created_at: "2020-01-01" },
   ];
 
-  assert.deepEqual(sortAchievements(items).map((item) => item.id), ["valid", "invalid"]);
+  assert.deepEqual(
+    sortAchievements(items).map((item) => item.id),
+    ["valid", "invalid"],
+  );
 });
 
 test("missing achievement dates follow every valid date", () => {
@@ -71,5 +71,8 @@ test("missing achievement dates follow every valid date", () => {
     { id: "valid", title: "Valid", achievement_date: "2025-01-01", created_at: "2020-01-01" },
   ];
 
-  assert.deepEqual(sortAchievements(items).map((item) => item.id), ["valid", "missing"]);
+  assert.deepEqual(
+    sortAchievements(items).map((item) => item.id),
+    ["valid", "missing"],
+  );
 });

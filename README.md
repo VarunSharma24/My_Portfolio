@@ -125,14 +125,14 @@ The privacy page explains that submitted enquiries are stored in Supabase and th
 ## Commands and deployment
 
 ```sh
-npm run typecheck
 npm run lint
 npm run format:check
 npm run build
 npm run start
 ```
 
-Deploy to a Node-compatible Next.js host. Configure the same environment variables in the deployment settings before building. The private route rewrite must be built with the configured prefix. Configure a custom domain and replace the `varun.sh` metadata base in `app/layout.tsx` and `app/sitemap.ts` if the deployed hostname differs.
+Deploy to a Node-compatible Next.js host. Configure the same environment variables in the deployment settings before building. The private route rewrite must be built with the configured prefix. Configure a custom domain and replace the `varun.sh` metadata base in `app/layout.jsx` and `app/sitemap.js` if the deployed hostname differs.
 
 Rate limiting uses in-process memory, so counts reset on restart and are not shared across serverless instances. For a horizontally scaled production deployment, connect a shared rate-limit store before relying on it against sustained abuse. Live Supabase Auth, RLS, Storage, and Groq behavior requires the project's credentials and cannot be verified from this repository alone.
+
 # My_Portfolio
