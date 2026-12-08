@@ -9,23 +9,37 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const supabase = createPublicClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("projects")
     .select("title,short_description")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
+  if (error) {
+    console.error("[projects] Could not load project metadata", {
+      code: error.code,
+      message: error.message,
+    });
+    return { title: "Project details unavailable" };
+  }
   return data ? { title: data.title, description: data.short_description } : {};
 }
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
   const supabase = createPublicClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("projects")
     .select("*")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
+  if (error) {
+    console.error("[projects] Could not load project detail", {
+      code: error.code,
+      message: error.message,
+    });
+    throw new Error("Project details could not be loaded.");
+  }
   if (!data) notFound();
   const project = data;
   return (

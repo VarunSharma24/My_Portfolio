@@ -4,27 +4,27 @@ export const metadata = {
   metadataBase: new URL("https://varun.sh"),
   icons: { icon: "/favicon.png" },
   title: {
-    default: "Varun Sharma",
-    template: "%s | Varun Sharma",
+    default: "AGNORYN — Varun Sharma | Cybersecurity & CTF",
+    template: "%s | AGNORYN",
   },
   description:
-    "The portfolio of Varun Sharma: ethical hacking and cybersecurity, software development, and AI and technology building.",
+    "AGNORYN is Varun Sharma: ethical hacker, CTF competitor, developer, and AI and technology explorer. Existing beyond identification.",
   openGraph: {
-    title: "Varun Sharma — Personal Portfolio",
+    title: "AGNORYN — Varun Sharma",
     description:
-      "Ethical hacking, cybersecurity, software development, and AI and technology building.",
+      "Ethical hacking, CTF competition, software development, and emerging technology.",
     type: "website",
-    siteName: "Varun Sharma",
+    siteName: "AGNORYN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Varun Sharma — Personal Portfolio",
+    title: "AGNORYN — Varun Sharma",
     description:
-      "Ethical hacking, cybersecurity, software development, and AI and technology building.",
+      "Ethical hacking, CTF competition, software development, and emerging technology.",
   },
   robots: { index: true, follow: true },
 };
-export const viewport = { themeColor: "#08090d", colorScheme: "dark" };
+export const viewport = { themeColor: "#030207", colorScheme: "dark" };
 export default function RootLayout({ children }) {
   return (
     <html lang="en">

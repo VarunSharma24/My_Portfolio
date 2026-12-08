@@ -5,12 +5,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 const links = [
   ["About", "about"],
+  ["Identity", "identity"],
+  ["Cybersecurity", "cybersecurity"],
+  ["CTF records", "ctf-records"],
   ["Projects", "projects"],
   ["Skills", "skills"],
   ["Certificates", "certificates"],
   ["Achievements", "achievements"],
-  ["Updates", "updates"],
-  ["Contact", "contact"],
 ];
 export function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -42,8 +43,9 @@ export function SiteNav() {
   return (
     <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
       <nav className="container nav" aria-label="Main navigation">
-        <a className="brand" href="#home" aria-label="Varun Sharma home">
-          <Image src="/favicon.png" alt="Varun Sharma logo" width={38} height={38} priority />
+        <a className="brand" href="#home" aria-label="AGNORYN — Varun Sharma home">
+          <Image src="/favicon.png" alt="" width={38} height={38} priority />
+          <span>AGNORYN</span>
         </a>
         <div id="site-navigation" className={`nav-links ${open ? "nav-open" : ""}`}>
           {links.map(([label, id]) => (
@@ -67,7 +69,7 @@ export function SiteNav() {
           ))}
         </div>
         <a className="nav-cta" href="#contact">
-          Let’s talk <span>↗</span>
+          Contact <span>↗</span>
         </a>
         <button
           className="menu-toggle"
