@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/cinematic-motion";
 export const revalidate = 60;
 export default async function HomePage() {
-  const { profile, projects, groups, certificates, achievements, updates, loadError } =
+  const { profile, projects, groups, certificates, achievements, updates, loadError, errors } =
     await getPortfolioData();
   return (
     <>
@@ -27,7 +27,11 @@ export default async function HomePage() {
       <SiteNav />
       {loadError && (
         <div className="container public-data-error" role="status">
-          Some portfolio content could not be loaded. Please refresh the page to try again.
+          <strong>Some portfolio data is temporarily unavailable.</strong>
+          <p>
+            Affected sections: {errors?.length ? errors.join(", ") : "unknown"}.
+            Please try again later.
+          </p>
         </div>
       )}
       <main>
